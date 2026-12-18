@@ -12,6 +12,14 @@ require 'iostreams'
 require 'uri'
 require 'json'
 
+# lino 4's default childprocess executor requires real IO objects for
+# stdout/stderr; the open4 executor accepts the log-device writables
+# rspec-terraform provides.
+Lino.configuration.executor = Lino::Executors::Open4.new
+
+# Without a TTY on CI runners, gpg must be told not to try to use one.
+IOStreams::Pgp.executable = 'gpg --no-tty'
+
 Dir[File.join(__dir__, 'support', '**', '*.rb')]
   .each { |f| require f }
 
