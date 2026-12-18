@@ -17,6 +17,9 @@ require 'json'
 # rspec-terraform provides.
 Lino.configuration.executor = Lino::Executors::Open4.new
 
+# Without a TTY on CI runners, gpg must be told not to try to use one.
+IOStreams::Pgp.executable = 'gpg --no-tty'
+
 Dir[File.join(__dir__, 'support', '**', '*.rb')]
   .each { |f| require f }
 
