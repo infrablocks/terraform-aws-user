@@ -56,7 +56,7 @@ Development
 In order for the build to run correctly, a few tools will need to be installed 
 on your development machine:
 
-* Ruby (3.1.1)
+* Ruby (3.3.11)
 * Bundler
 * git
 * git-crypt
@@ -83,9 +83,9 @@ brew install ruby-build
 echo 'eval "$(rbenv init - bash)"' >> ~/.bash_profile
 echo 'eval "$(rbenv init - zsh)"' >> ~/.zshrc
 eval "$(rbenv init -)"
-rbenv install 3.1.1
+rbenv install 3.3.11
 rbenv rehash
-rbenv local 3.1.1
+rbenv local 3.3.11
 gem install bundler
 
 # git, git-crypt, gnupg
