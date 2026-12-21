@@ -28,6 +28,7 @@ jobs:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
 
   test:
+    needs: [check]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     # Shared with pr.yaml's test job: one repo-wide AWS apply at a time. Never
@@ -50,11 +51,14 @@ jobs:
           ENCRYPTION_PASSPHRASE: ${{ secrets.ENCRYPTION_PASSPHRASE }}
       - name: Test
         run: ./scripts/ci/steps/test.sh
-      - name: Dump terraform logs
+      - name: Upload terraform logs
         if: failure()
-        # arbitre ignore=continue-on-error
-        continue-on-error: true
-        run: cat build/logs/*.log
+        # arbitre ignore=forbidden-uses
+        uses: actions/upload-artifact@v7
+        with:
+          name: terraform-logs
+          path: build/logs
+          if-no-files-found: ignore
       - name: Notify Slack
         if: ${{ !cancelled() }}
         # arbitre ignore=continue-on-error
