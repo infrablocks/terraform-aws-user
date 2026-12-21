@@ -6,6 +6,7 @@ require 'rake_git'
 require 'rake_git_crypt'
 require 'rake_github'
 require 'rake_gpg'
+require 'rake_infrablocks'
 require 'rake_slack'
 require 'rake_terraform'
 require 'rspec/core/rake_task'
@@ -210,7 +211,7 @@ RakeGithub.define_repository_tasks(
   ]
 end
 
-RakeGithub.define_workflows_tasks(namespace: :github)
+RakeInfrablocks.define_workflow_tasks
 
 namespace :slack do
   RakeSlack.define_notification_tasks do |t|
@@ -253,7 +254,7 @@ RuboCop::RakeTask.new
 namespace :test do
   namespace :code do
     desc 'Run all checks on the test code'
-    task check: %i[rubocop github:workflows:lint]
+    task check: %i[rubocop workflows:lint]
 
     desc 'Attempt to automatically fix issues with the test code'
     task fix: [:'rubocop:autocorrect_all']
