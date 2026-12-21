@@ -1,7 +1,7 @@
 Terraform AWS User
 ==================
 
-[![CircleCI](https://circleci.com/gh/infrablocks/terraform-aws-user.svg?style=svg)](https://circleci.com/gh/infrablocks/terraform-aws-user)
+[![Main](https://github.com/infrablocks/terraform-aws-user/actions/workflows/main.yaml/badge.svg)](https://github.com/infrablocks/terraform-aws-user/actions/workflows/main.yaml)
 
 A Terraform module for managing a AWS IAM user.
 
@@ -56,7 +56,7 @@ Development
 In order for the build to run correctly, a few tools will need to be installed 
 on your development machine:
 
-* Ruby (3.1.1)
+* Ruby (3.3.11)
 * Bundler
 * git
 * git-crypt
@@ -184,16 +184,16 @@ To decrypt the resulting key:
 openssl rsa -in key.pem -out ssl.key
 ```
 
-#### Managing CircleCI keys
+#### Managing CI keys
 
-To encrypt a GPG key for use by CircleCI:
+To encrypt a GPG key for use by CI:
 
 ```bash
 openssl aes-256-cbc \
   -e \
   -md sha1 \
   -in ./config/secrets/ci/gpg.private \
-  -out ./.circleci/gpg.private.enc \
+  -out ./.github/gpg.private.enc \
   -k "<passphrase>"
 ```
 
@@ -203,7 +203,7 @@ To check decryption is working correctly:
 openssl aes-256-cbc \
   -d \
   -md sha1 \
-  -in ./.circleci/gpg.private.enc \
+  -in ./.github/gpg.private.enc \
   -k "<passphrase>"
 ```
 

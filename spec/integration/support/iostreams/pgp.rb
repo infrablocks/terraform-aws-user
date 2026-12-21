@@ -13,7 +13,9 @@ module IOStreams
       command = "#{executable} --no-tty --batch --import"
 
       out, err, status = Open3.capture3(command, binmode: true, stdin_data: key)
-      logger&.debug { "IOStreams::Pgp.import: #{command}\n#{err}#{out}" }
+      IOStreams.logger&.debug do
+        "IOStreams::Pgp.import: #{command}\n#{err}#{out}"
+      end
       if status.success? && !err.empty?
         # Sample output
         #
