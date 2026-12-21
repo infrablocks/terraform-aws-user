@@ -12,6 +12,10 @@ require 'iostreams'
 require 'uri'
 require 'json'
 
+# lino 4's default executor needs real IO objects for stdout/stderr, which
+# rspec-terraform's log streams are not.
+Lino.configuration.executor = Lino::Executors::Open4.new
+
 Dir[File.join(__dir__, 'support', '**', '*.rb')]
   .each { |f| require f }
 
