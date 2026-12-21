@@ -58,7 +58,7 @@ jobs:
         with:
           name: terraform-logs
           path: build/logs
-          if-no-files-found: ignore
+          if-no-files-found: warn
       - name: Notify Slack
         if: ${{ !cancelled() }}
         # arbitre ignore=continue-on-error

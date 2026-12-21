@@ -9,9 +9,6 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    concurrency:
-      group: pr-check-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,7 +56,7 @@ jobs:
         with:
           name: terraform-logs
           path: build/logs
-          if-no-files-found: ignore
+          if-no-files-found: warn
       - name: Notify Slack
         if: ${{ !cancelled() }}
         # arbitre ignore=continue-on-error
