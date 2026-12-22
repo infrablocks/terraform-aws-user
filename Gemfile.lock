@@ -1690,7 +1690,7 @@ GEM
       csv
     ipaddress (0.8.3)
     jmespath (1.6.2)
-    json (2.12.2)
+    json (2.19.9)
     language_server-protocol (3.17.0.5)
     lino (4.1.0)
       childprocess (~> 5.0.0)
