@@ -1880,7 +1880,7 @@ GEM
       shikashi (~> 0.6)
       vault (~> 0.17)
     connection_pool (3.0.3)
-    csv (3.3.8)
+    csv (3.4.0)
     diff-lcs (1.6.2)
     down (5.4.1)
       addressable (~> 2.8)
@@ -1911,7 +1911,8 @@ GEM
       concurrent-ruby (~> 1.0)
     immutable-struct (2.4.1)
     io-console (0.9.6)
-    iostreams (2.2.1)
+    iostreams (3.0.0)
+      bigdecimal (>= 3.1, < 5)
       csv
     ipaddress (0.8.3)
     irb (1.19.0)
@@ -2122,7 +2123,7 @@ DEPENDENCIES
   awspec
   confidante
   git
-  iostreams (~> 2.2)
+  iostreams (~> 3.0)
   nokogiri
   rake
   rake_git
